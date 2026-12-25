@@ -59,9 +59,15 @@ tahta is the deck engine behind **[tela](https://telawiki.com)** — a markdown-
 
 ## Quick start
 
+Tahta is a theme for [Slidev](https://sli.dev), so a new deck needs both:
+
 ```bash
-npm i slidev-theme-tahta echarts        # echarts only if you use the chart layout
+mkdir my-talk && cd my-talk
+npm init -y
+npm i @slidev/cli slidev-theme-tahta echarts   # echarts only if you use the chart layout
 ```
+
+Save this as `slides.md`:
 
 ```yaml
 ---
@@ -73,6 +79,14 @@ kicker: Team · 2026
 subtitle: A one-line promise
 ---
 ```
+
+Start it, then open `http://localhost:3030`:
+
+```bash
+npx slidev
+```
+
+Already have a Slidev deck? Run `npm i slidev-theme-tahta` and set `theme: slidev-theme-tahta` in its frontmatter.
 
 ## Write slides by filling fields
 

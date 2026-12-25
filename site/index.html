@@ -48,6 +48,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,6vw,4.4rem)
 section{padding:64px 0;border-top:1px solid var(--line);margin-top:64px}
 h2{font-family:var(--display);font-weight:650;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em;margin-bottom:8px}
 .sub{color:var(--dim);max-width:54ch;margin-bottom:32px}
+pre+.sub{margin:28px 0 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 .card{background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:22px;position:relative}
 .card::before{content:"";position:absolute;top:-1px;left:22px;width:34px;height:2px;background:var(--accent)}
@@ -130,17 +131,21 @@ footer a{margin-right:4px}
 
 <section id="start">
   <span class="kick">Quick start</span>
-  <h2>Three lines to a deck</h2>
-  <p class="sub">Install, point a deck at it, pick a variant. See the contract in <a href="https://github.com/zcag/tahta/blob/main/packages/theme/AGENTS.md">AGENTS.md</a>.</p>
-  <pre>npm i slidev-theme-tahta echarts
-
----
+  <h2>From empty folder to deck</h2>
+  <p class="sub">Install Slidev and the theme, write a slide, start it. See the contract in <a href="https://github.com/zcag/tahta/blob/main/packages/theme/AGENTS.md">AGENTS.md</a>.</p>
+  <pre>mkdir my-talk &amp;&amp; cd my-talk
+npm init -y
+npm i @slidev/cli slidev-theme-tahta echarts   # echarts only for the chart layout</pre>
+  <p class="sub">Save this as <code>slides.md</code>:</p>
+  <pre>---
 theme: slidev-theme-tahta
 title: My Talk
-themeConfig: { variant: atelier }   # any of 13: brutalist, soft, minimal, paper, notebook, lagoon, press, boardroom, signal, muse, poster
+themeConfig: { variant: atelier }   # or any of the other 12
 layout: cover
 kicker: Team · 2026
 ---</pre>
+  <p class="sub">Start it, then open <code>http://localhost:3030</code>:</p>
+  <pre>npx slidev</pre>
 </section>
 
 <footer>
