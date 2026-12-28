@@ -2,6 +2,11 @@
 
 All notable changes to `slidev-theme-tahta`. Follows [semver](https://semver.org); the public contract is the `themeConfig` keys, the layouts/components in `layouts.json`, the variants in `variants.json`, and the semantic tokens in `tokens.json`.
 
+## Unreleased
+- **Docs: customize one deck** ([#4](https://github.com/zcag/tahta/issues/4), [#5](https://github.com/zcag/tahta/issues/5)). The README now covers a deck-wide footer, background and header, and replacing a single layout or component.
+- **Fix: `lint` accepts Slidev's `defaults`** instead of reporting it as an unknown field.
+- **Fix: the contract lists all 13 variants** for `themeConfig.variant`; it listed the first 7.
+
 ## 0.13.4
 - **Fix: inline code readable on light variants** ([#2](https://github.com/zcag/tahta/issues/2)). Slidev keys its inline-code ground off `html.dark`, and the theme pins `colorSchema: dark` for every variant, so `soft`/`minimal`/`paper` etc. rendered `` `code` `` as `#1b1b1b` behind dark `--fg`. The Slidev code vars now follow the variant (`--code-bg` / `--fg`), which also puts Slidev code-block chrome (tabs, titles) on the variant ground.
 - **`fit: contain` on `image` / `showcase`** ([#1](https://github.com/zcag/tahta/pull/1), thanks @remiconnesson). Photos still default to `cover`; `contain` keeps every edge of a screenshot or diagram visible, and no longer gets the `image` feather mask or the `showcase` vignette. `image` copy is wrapped in `<Fit>` so long text shrinks instead of running off the slide, and `<Figure>` stays inside the `diagram` stage (caption included).

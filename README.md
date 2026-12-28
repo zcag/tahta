@@ -126,6 +126,40 @@ Three levels, all declarative:
 
 See [`docs/design-system.md`](docs/design-system.md).
 
+## Customize one deck
+
+Everything here lives next to your `slides.md`. You never need to copy or fork the theme.
+
+**Footer and background on every slide.** Put them under `defaults` in the first frontmatter block. Any slide can still set its own `foot` or `bg`:
+
+```yaml
+defaults:
+  foot: My Company · 2026
+  bg: /background.jpg     # a file in public/, or mesh | aurora | grain | dots | grid
+```
+
+**Header on every slide.** Create `slide-top.vue`:
+
+```html
+<template>
+  <header style="position: absolute; top: 1.5rem; right: var(--pad-x); color: var(--fg-dim); font: 0.75rem var(--font-mono)">
+    My Company
+  </header>
+</template>
+```
+
+**Change one layout or component.** Copy just that file into your project, keep its name, and edit it. Your copy replaces the theme's; the rest still comes from the package:
+
+```bash
+mkdir -p layouts components
+cp node_modules/slidev-theme-tahta/layouts/stats.vue layouts/
+cp node_modules/slidev-theme-tahta/components/Foot.vue components/   # the footer, used by every layout
+```
+
+Slidev may log a "naming conflicts" notice for a replaced component; that is expected. If you copy `define.vue`, change its `../lib/tex.mjs` import to `slidev-theme-tahta/lib/tex.mjs`.
+
+**CSS tweaks.** Add a `styles/index.css`; it can use the theme's tokens, e.g. `.foot { color: var(--accent); }`.
+
 ## Branding & imagery
 
 Two more declarative knobs and two agent modules:

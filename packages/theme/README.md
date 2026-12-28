@@ -1,6 +1,6 @@
 # slidev-theme-tahta
 
-**A design system for [Slidev](https://sli.dev).** Tokens, components, and patterns — so a deck is something you *assemble*, not style. Seven themeable variants, keynote-grade output, authored entirely in frontmatter (no CSS, no grids, no layout HTML).
+**A design system for [Slidev](https://sli.dev).** Tokens, components, and patterns — so a deck is something you *assemble*, not style. Thirteen themeable variants, keynote-grade output, authored entirely in frontmatter (no CSS, no grids, no layout HTML).
 
 → **Live explorer:** [tahta.cagdas.io](https://tahta.cagdas.io) (every layout × every variant) · **Repo:** [github.com/zcag/tahta](https://github.com/zcag/tahta)
 
@@ -127,6 +127,40 @@ Three levels, all declarative:
 3. **Tokens** — `styles/tokens.css` is a 3-tier system. Components read only semantic tokens, so a new `:root[data-variant='…']` block restyles everything. Add a variant by copying one and remapping the semantic vars.
 
 Variant / accent / lang are applied at runtime by `global-bottom.vue`; defaults to `editorial` if unset, so a deck with no config still looks finished.
+
+## Customize one deck
+
+Everything here lives next to your `slides.md`. You never need to copy or fork the theme.
+
+**Footer and background on every slide.** Put them under `defaults` in the first frontmatter block. Any slide can still set its own `foot` or `bg`:
+
+```yaml
+defaults:
+  foot: My Company · 2026
+  bg: /background.jpg     # a file in public/, or mesh | aurora | grain | dots | grid
+```
+
+**Header on every slide.** Create `slide-top.vue`:
+
+```html
+<template>
+  <header style="position: absolute; top: 1.5rem; right: var(--pad-x); color: var(--fg-dim); font: 0.75rem var(--font-mono)">
+    My Company
+  </header>
+</template>
+```
+
+**Change one layout or component.** Copy just that file into your project, keep its name, and edit it. Your copy replaces the theme's; the rest still comes from the package:
+
+```bash
+mkdir -p layouts components
+cp node_modules/slidev-theme-tahta/layouts/stats.vue layouts/
+cp node_modules/slidev-theme-tahta/components/Foot.vue components/   # the footer, used by every layout
+```
+
+Slidev may log a "naming conflicts" notice for a replaced component; that is expected. If you copy `define.vue`, change its `../lib/tex.mjs` import to `slidev-theme-tahta/lib/tex.mjs`.
+
+**CSS tweaks.** Add a `styles/index.css`; it can use the theme's tokens, e.g. `.foot { color: var(--accent); }`.
 
 ## Gotchas baked into the contract
 - Images for `bleed`/`image`/`showcase` (and `bg: /x.jpg`) go in the deck's `public/`, referenced as `/name.jpg` — use the layout's `image:` field, don't `<img>` them.

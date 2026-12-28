@@ -25,6 +25,12 @@ const HEAD = '---\ntheme: slidev-theme-tahta\nthemeConfig: { variant: editorial 
   ok(warns.some(m => /no ```mermaid/.test(m)), 'warns on an empty diagram')
 }
 
+// ── deck-wide defaults ────────────────────────────────────────────────────────
+{
+  const r = await lint(`${HEAD}defaults: { foot: Acme }\nlayout: cover\ntitle: T\n---\n`)
+  ok(!r.issues.some(i => /unknown field "defaults"/.test(i.message)), 'accepts Slidev `defaults` in the headmatter')
+}
+
 // ── Mermaid syntax pre-check ──────────────────────────────────────────────────
 {
   const good = await lint(`${HEAD}layout: diagram\n---\n\n` + '```mermaid\nflowchart TD\n  A --> B\n```\n')

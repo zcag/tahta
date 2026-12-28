@@ -40,6 +40,8 @@ if (read('packages/theme/AGENTS.md') !== buildAgents()) errs.push('AGENTS.md is 
 const tokens = read('packages/theme/styles/tokens.css')
 const cssVariants = new Set([...tokens.matchAll(/\[data-variant='([^']+)'\]/g)].map(m => m[1]).concat('editorial'))
 for (const v of variants.variants) if (!cssVariants.has(v.id)) errs.push(`variants.json "${v.id}" has no :root[data-variant] block in tokens.css`)
+const variantEnum = manifest.themeConfig.fields.find(f => f.name === 'variant').enum
+if (variantEnum.join() !== variants.variants.map(v => v.id).join()) errs.push('layouts.json themeConfig.variant enum differs from variants.json')
 
 // 5. READMEs list every layout (npm README also every component)
 const pkgReadme = read('packages/theme/README.md'), rootReadme = read('README.md')
