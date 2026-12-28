@@ -2,7 +2,7 @@
 
 All notable changes to `slidev-theme-tahta`. Follows [semver](https://semver.org); the public contract is the `themeConfig` keys, the layouts/components in `layouts.json`, the variants in `variants.json`, and the semantic tokens in `tokens.json`.
 
-## Unreleased
+## 0.13.5
 - **Docs: customize one deck** ([#4](https://github.com/zcag/tahta/issues/4), [#5](https://github.com/zcag/tahta/issues/5)). The README now covers a deck-wide footer, background and header, and replacing a single layout or component.
 - **Fix: `lint` accepts Slidev's `defaults`** instead of reporting it as an unknown field.
 - **Fix: the contract lists all 13 variants** for `themeConfig.variant`; it listed the first 7.
